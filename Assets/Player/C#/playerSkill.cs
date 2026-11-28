@@ -6,7 +6,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerSkill : MonoBehaviour
 {
-
+    [SerializeField]
+    PlayerController player;
     [SerializeField]
     private GameObject RoteObject;
 
@@ -62,7 +63,6 @@ public class PlayerSkill : MonoBehaviour
     {
         FirstHornPos = MyHorn.transform.position;
         FirstHornSize = MyHorn.transform.localScale;
-
     }
 
     // Update is called once per frame
@@ -258,9 +258,13 @@ public class PlayerSkill : MonoBehaviour
             {
                 PlayerStatus.UseSP = true;
             }
-            roteCount += Time.deltaTime * 360 * 5;
+            roteCount += Time.deltaTime * 360 * 8;
+
             FindObjectOfType<PlayerSkill>().MyHorn.transform.localRotation = Quaternion.Euler(0, 0, 90 + roteCount);
+
             PlayerController.PropellerUpPow += Time.deltaTime * PlayerStatus.PropellerPow;
+
+            
             PlayerStatus.SP -= Time.deltaTime * 10;
             Debug.Log(PlayerStatus.SP);
             yield return null;
