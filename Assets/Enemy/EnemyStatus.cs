@@ -179,6 +179,7 @@ public class EnemyStatus : MonoBehaviour
                 DespawCount += Time.deltaTime;
                 Matcolor.a = 1 - (DespawCount / DespawTime);
                 mat.color = Matcolor;
+            if(ChildObject != null)
                 ChildObject.GetComponent<Renderer>().material.color = Matcolor;
                 if (DespawCount > DespawTime)
                 {
