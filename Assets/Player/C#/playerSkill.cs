@@ -131,7 +131,7 @@ public class PlayerSkill : MonoBehaviour
 
     public void Beam(InputAction.CallbackContext context)
     {
-        if (context.started)
+        if (context.started && PlayerStatus.Fullness > 0)
         {
             PlayerStatus.UseSP = true;
             BeamCharge = true;
@@ -142,6 +142,7 @@ public class PlayerSkill : MonoBehaviour
             BeamChargeEffect.SetActive(false);
             if (BeamChargeCount >= 2 && PlayerStatus.SP >= 100)
             {
+                PlayerSystem.BeamFullnessDecrease(20);
                 PlayerStatus.SP -= 100;
                 PlayerStatus.BeamLevel = 4;
                 PlayerStatus.RecoilCount = 2f;
@@ -150,7 +151,7 @@ public class PlayerSkill : MonoBehaviour
             }
             else if (BeamChargeCount >= 1.5f && PlayerStatus.SP >= 75)
             {
-
+                PlayerSystem.BeamFullnessDecrease(10);
                 PlayerStatus.SP -= 75;
                 PlayerStatus.BeamLevel = 3;
                 PlayerStatus.RecoilCount = 1.5f;
@@ -159,6 +160,7 @@ public class PlayerSkill : MonoBehaviour
             }
             else if (BeamChargeCount >= 1f && PlayerStatus.SP >= 50)
             {
+                PlayerSystem.BeamFullnessDecrease(5);
                 PlayerStatus.SP -= 50;
                 PlayerStatus.BeamLevel = 2;
                 PlayerStatus.RecoilCount = 1f;
@@ -168,7 +170,7 @@ public class PlayerSkill : MonoBehaviour
             }
             else if (BeamChargeCount >= 0.5f && PlayerStatus.SP >= 25)
             {
-
+                PlayerSystem.BeamFullnessDecrease(2);
                 PlayerStatus.SP -= 25;
                 PlayerStatus.BeamLevel = 1;
                 PlayerStatus.RecoilCount = 0.5f;

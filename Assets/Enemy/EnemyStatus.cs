@@ -40,9 +40,20 @@ public class EnemyStatus : MonoBehaviour
     public bool Big;
     public int BigProbability = 5;
 
+    public int BigAttackPow;
+    public float BigAttackSpeed;
+    public float BigAttackSpeedCount;
+    public int BigDefenseH;
+    public int BigDefenseB;
+    public float BigMoveSpeed;
 
-    public GameObject DropObject;
-    public float DropProbability;
+    public int BigLevel;
+    public int BigMaxHP;
+    public int BigHP;
+    public int BigEXP;
+
+    public GameObject[] DropObject;
+    public float[] DropProbability;
     public int DropMoney;
 
     public bool Despaw;
@@ -56,13 +67,13 @@ public class EnemyStatus : MonoBehaviour
     {
         if (Random.Range(0, 100) < BigProbability)
         {
-            Level *= 10;
-            MaxHP *= 10;
+            Level = BigLevel;
+            MaxHP = BigMaxHP;
             HP = MaxHP;
-            AttackPow *= 5;
-            DefenseB *= 10;
-            DefenseH *= 10;
-            EXP *= 20;
+            AttackPow = BigAttackPow;
+            DefenseB = BigDefenseB;
+            DefenseH = BigDefenseH;
+            EXP = BigEXP;
             Big = true;
             transform.localScale = Vector3.one * 2;
         }
@@ -137,9 +148,14 @@ public class EnemyStatus : MonoBehaviour
     public void ItemDrop()
     {
         int RandomNum = Random.Range(0, 100);
-        if (RandomNum < DropProbability)
+        for (int i = 0; i < DropObject.Length; i++)
         {
-            Instantiate(DropObject, transform.position, Quaternion.identity);
+           
+            if (RandomNum <= DropProbability[i]-1)
+            {
+                Instantiate(DropObject[i], transform.position, Quaternion.identity);
+                break;
+            }
         }
     }
 

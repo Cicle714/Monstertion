@@ -106,6 +106,15 @@ public class PlayerSystem : MonoBehaviour
             PlayerStatus.BeforeUsingSP = PlayerStatus.SP;
         }
     }
+    public static void BeamFullnessDecrease(int num)
+    {
+        float num2 = num;
+        if(num2 > PlayerStatus.Fullness)
+        {
+            num2 = PlayerStatus.Fullness;
+        }
+        PlayerStatus.Fullness -= num2;
+    }
 
     public static void PlayerRecovery()
     {

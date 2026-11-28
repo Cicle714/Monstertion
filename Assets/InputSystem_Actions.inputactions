@@ -450,7 +450,7 @@
                 {
                     "name": "",
                     "id": "372743fa-18e5-40a9-b9ab-a94b3e485199",
-                    "path": "<Keyboard>/k",
+                    "path": "<Keyboard>/j",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -604,7 +604,7 @@
                 {
                     "name": "",
                     "id": "eaca26a0-520e-4e3a-a196-7930836d96a8",
-                    "path": "<Keyboard>/l",
+                    "path": "<Keyboard>/k",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -626,7 +626,7 @@
                 {
                     "name": "",
                     "id": "d264e31d-86c8-4a77-b6de-7e3db8bbc319",
-                    "path": "<Keyboard>/j",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

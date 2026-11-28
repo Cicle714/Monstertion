@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -21,8 +22,14 @@ public class EnemySpawner : MonoBehaviour
 
     public List<GameObject> Enemys = new List<GameObject>();
 
+    [SerializeField]
+    private Text DisplayLevel;
+    [SerializeField]
+    private int SpawLevel;
+
     void Start()
     {
+        DisplayLevel.text = SpawLevel.ToString();
         player = FindObjectOfType<PlayerController>();
     }
 

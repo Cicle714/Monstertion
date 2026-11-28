@@ -33,8 +33,8 @@ public class PlayerStatus : MonoBehaviour
     public static int PlayerAttack = 5;
     public static int MaxHP = 50;
     public static float HP = 50;
-    public static int MaxSP = 100;
-    public static float SP = 100;
+    public static int MaxSP = 50;
+    public static float SP = 50;
     public static int Defense = 5;
     public static int HornAttackPow = 0;
     public static int BeamAttackPow = 0;
@@ -74,7 +74,7 @@ public class PlayerStatus : MonoBehaviour
     public static int[] UseSkillPoint = new int[6];
 
     public static int FinalMaxHP = 50;
-    public static int FinalMaxSP = 100;
+    public static int FinalMaxSP = 50;
     public static int FinalHornAttackPow = 0;
     public static int FinalBeamAttackPow = 0;
     public static int FinalDefense = 5;
