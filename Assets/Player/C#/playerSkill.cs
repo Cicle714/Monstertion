@@ -111,7 +111,10 @@ public class PlayerSkill : MonoBehaviour
         {
             if (GameManager.Tutoreal)
             {
+                if (Tutoreal.TutorealNum == 2)
+                {
                     Tutoreal.TutorealCount[2] += Time.deltaTime;
+                }
             }
             HornGrowNum += Time.deltaTime * 2;
         }
