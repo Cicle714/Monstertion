@@ -51,6 +51,19 @@ public class PlayerController : MonoBehaviour
         {
             move *= PlayerStatus.DashSpeed;
         }
+
+        if (GameManager.Tutoreal)
+        {
+            if (Tutoreal.TutorealNum == 0 && move.magnitude != 0)
+            {
+                Tutoreal.TutorealCount[0] += Time.deltaTime;
+            }
+            if (Dash && Tutoreal.TutorealNum == 1)
+            {
+                Tutoreal.TutorealCount[1] += Time.deltaTime;
+            }
+        }
+
         var move2 = transform.position + CameraMove.CameraDirectionY * move;
        
         transform.position = move2;

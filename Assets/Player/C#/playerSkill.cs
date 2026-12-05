@@ -109,6 +109,10 @@ public class PlayerSkill : MonoBehaviour
         }
         if (HornGrow)
         {
+            if (GameManager.Tutoreal)
+            {
+                    Tutoreal.TutorealCount[2] += Time.deltaTime;
+            }
             HornGrowNum += Time.deltaTime * 2;
         }
         else
@@ -160,6 +164,14 @@ public class PlayerSkill : MonoBehaviour
             }
             else if (BeamChargeCount >= 1f && PlayerStatus.SP >= 50)
             {
+                if (GameManager.Tutoreal)
+                {
+                    if (Tutoreal.TutorealNum == 8)
+                    {
+
+                        Tutoreal.TutorealCount[8]++;
+                    }
+                }
                 PlayerSystem.BeamFullnessDecrease(5);
                 PlayerStatus.SP -= 50;
                 PlayerStatus.BeamLevel = 2;
@@ -278,11 +290,27 @@ public class PlayerSkill : MonoBehaviour
     }
     IEnumerator RollX()
     {
+        if (GameManager.Tutoreal)
+        {
+            Tutoreal.TutorealCount[3]++;
+            if (PlayerStatus.fastRote && Tutoreal.TutorealNum == 5)
+            {
+
+                Tutoreal.TutorealCount[5]++;
+            }
+            if (RollZRHold && Tutoreal.TutorealNum == 7)
+            {
+
+                Tutoreal.TutorealCount[7]++;
+            }
+        }
         while (RollXCount < RollXTime)
         {
             float RollCountSpeed = 0;
             if (PlayerStatus.fastRote)
+            {
                 RollCountSpeed += Time.deltaTime * 4;
+            }
             else
                 RollCountSpeed += Time.deltaTime;
 
@@ -429,7 +457,15 @@ public class PlayerSkill : MonoBehaviour
     {
         if (LookOn)
         {
-            if(LookOnEnemy == null)
+            if (GameManager.Tutoreal)
+            {
+
+                if (Tutoreal.TutorealNum == 6)
+                {
+                    Tutoreal.TutorealCount[6] += Time.deltaTime;
+                }
+            }
+            if (LookOnEnemy == null)
             {
                 LookOn = false;
                 return;

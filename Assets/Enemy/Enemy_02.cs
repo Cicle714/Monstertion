@@ -7,6 +7,8 @@ public class Enemy_02 : EnemyStatus
     private float FlyLow;
     [SerializeField]
     private float FlyHigh;
+    [SerializeField]
+    private GameObject AttackEffect;
 
 
     public float resistance = 0.5f;
@@ -37,10 +39,12 @@ public class Enemy_02 : EnemyStatus
         rb.AddForce(drag, ForceMode.Acceleration);
     }
     private Rigidbody rb;
-    private void OnTriggerStay(Collider other)
+    private void OnCollisionStay(Collision other)
     {
+        Debug.Log(other.gameObject.name);
         if (other.gameObject.GetComponent<PlayerController>() && PlayerStatus.HitInvincibleCount <= 0)
         {
+            Instantiate(AttackEffect, transform.position, Quaternion.identity);
             if (AttackPow - PlayerStatus.FinalDefense >= 1)
             {
                 PlayerStatus.HP -= AttackPow - PlayerStatus.FinalDefense;

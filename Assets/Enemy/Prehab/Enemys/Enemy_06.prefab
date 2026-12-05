@@ -331,7 +331,7 @@ MonoBehaviour:
   Level: 10
   MaxHP: 200
   HP: 200
-  EXP: 30
+  EXP: 50
   Big: 0
   BigProbability: 5
   BigAttackPow: 300
@@ -353,6 +353,7 @@ MonoBehaviour:
   ChildObject: {fileID: 0}
   FlyLow: 3
   FlyHigh: 4
+  AttackEffect: {fileID: 2750121781992292415, guid: 80536e9dba8d35f4aadbe62bb3dfc860, type: 3}
   resistance: 3
 --- !u!65 &7496740586516811620
 BoxCollider:

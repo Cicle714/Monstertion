@@ -302,8 +302,8 @@ MonoBehaviour:
   MoveCount: 0
   MoveOut: 0
   Level: 2
-  MaxHP: 40
-  HP: 40
+  MaxHP: 30
+  HP: 30
   EXP: 2
   Big: 0
   BigProbability: 5
@@ -314,8 +314,8 @@ MonoBehaviour:
   BigDefenseB: 20
   BigMoveSpeed: 2
   BigLevel: 20
-  BigMaxHP: 400
-  BigHP: 400
+  BigMaxHP: 300
+  BigHP: 300
   BigEXP: 60
   DropObject: []
   DropProbability: []

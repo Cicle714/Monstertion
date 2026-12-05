@@ -4,7 +4,11 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     PlayerController player;
-    bool GameOver = false;
+    public static bool GameOver = false;
+
+    public static bool Tutoreal = false;
+
+
     void Start()
     {
         player = FindObjectOfType<PlayerController>();

@@ -133,6 +133,14 @@ public class EnemyStatus : MonoBehaviour
         if (HP <= 0)
         {
             EnemySpawner parent = GetComponentInParent<EnemySpawner>();
+            DummySpawner parent2 = GetComponentInParent<DummySpawner>();
+            if (GameManager.Tutoreal)
+            {
+                Tutoreal.TutorealCount[4]++;
+                parent2.EnemyNum--;
+                parent2.Enemys.Remove(gameObject);
+            }
+
             if (parent != null)
             {
                 parent.EnemyNum--;

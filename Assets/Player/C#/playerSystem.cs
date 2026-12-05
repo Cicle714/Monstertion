@@ -3,7 +3,6 @@ using UnityEngine;
 public class PlayerSystem : MonoBehaviour
 {
 
-
     public static int FinalAttackPow()
     {
         float CalcPow = PlayerStatus.PlayerAttack;
@@ -50,7 +49,7 @@ public class PlayerSystem : MonoBehaviour
                 beamPow = 5.0f;
                 break;
             case 4:
-                beamPow = 10.0f;
+                beamPow = 15.0f;
                 break;
         }
         return beamPow;

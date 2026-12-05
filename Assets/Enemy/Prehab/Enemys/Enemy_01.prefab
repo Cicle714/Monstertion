@@ -302,8 +302,8 @@ MonoBehaviour:
   MoveCount: 0
   MoveOut: 0
   Level: 1
-  MaxHP: 30
-  HP: 30
+  MaxHP: 20
+  HP: 20
   EXP: 1
   Big: 0
   BigProbability: 5
