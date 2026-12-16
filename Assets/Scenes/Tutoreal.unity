@@ -6068,6 +6068,7 @@ MonoBehaviour:
   - {fileID: 5848694933661941379, guid: 19631318032e98546aee8ef968a02e73, type: 3}
   - {fileID: 5848694933661941379, guid: 9bf87647f0e0264489bf0326f57093d3, type: 3}
   LookOnEnemy: {fileID: 0}
+  SPAttensionObject: {fileID: 570619410469336235, guid: 49e225621e392a24db2189d34da24e8c, type: 3}
 --- !u!114 &112145890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8458,6 +8459,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6422c3968b469f64fb4a7c8c14dcd26d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  GameOverObject: {fileID: 0}
 --- !u!4 &1845420618
 Transform:
   m_ObjectHideFlags: 0

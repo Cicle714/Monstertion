@@ -58,6 +58,10 @@ public class PlayerSkill : MonoBehaviour
 
     private Quaternion PlayerRot;
 
+    [SerializeField]
+    private GameObject SPAttensionObject;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -200,6 +204,10 @@ public class PlayerSkill : MonoBehaviour
                 PlayerStatus.BeamAttack = true;
                 Instantiate(BeamObject[0], MyHorn2.transform.position, transform.rotation * Quaternion.identity);
             }
+            else
+            {
+                OnSPAttenstion();
+            }
             PlayerStatus.UseSP = false;
             BeamCharge = false;
             BeamChargeCount = 0;
@@ -212,6 +220,8 @@ public class PlayerSkill : MonoBehaviour
         Debug.Log("Yooo");
         if (context.started)
         {
+                PlayerStatus.UseSP = true;
+            
             RollXStock = true;
             if (RollXPush)
             {
@@ -232,6 +242,11 @@ public class PlayerSkill : MonoBehaviour
                     PlayerRot = transform.rotation;
                     RollXPush = true;
                     StartCoroutine(RollX());
+                }
+                else
+                {
+                    PlayerStatus.UseSP = false;
+                    OnSPAttenstion();
                 }
             }
         }
@@ -351,7 +366,7 @@ public class PlayerSkill : MonoBehaviour
         }
         else
         {
-
+            PlayerStatus.UseSP = false;
             PlayerStatus.MoveRollXStop = true;
             RollXPush = false;
             FastRollX = false;
@@ -479,6 +494,11 @@ public class PlayerSkill : MonoBehaviour
         {
             LookOnEnemy = null;
         }
+    }
+
+    void OnSPAttenstion()
+    {
+        Instantiate(SPAttensionObject, transform.position,Quaternion.identity);
     }
 
 }
