@@ -49,7 +49,7 @@ public class PlayerSystem : MonoBehaviour
                 beamPow = 5.0f;
                 break;
             case 4:
-                beamPow = 15.0f;
+                beamPow = 10.0f;
                 break;
         }
         return beamPow;

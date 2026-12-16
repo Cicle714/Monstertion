@@ -42,42 +42,43 @@ public class PlayerController : MonoBehaviour
         PlayerSystem.Fullness();
         if (PlayerStatus.RecoilCount > 0)
         {
-            PlayerStatus.RecoilCount-= Time.deltaTime;
+            PlayerStatus.RecoilCount -= Time.deltaTime;
             return;
         }
 
-        Vector3 move = new Vector3(moveInput.x, PropellerUpPow, moveInput.y) * PlayerSystem.FinelSpeed() * Time.deltaTime;
-        if (Dash)
-        {
-            move *= PlayerStatus.DashSpeed;
-        }
-
-        if (GameManager.Tutoreal)
-        {
-            if (Tutoreal.TutorealNum == 0 && move.magnitude != 0)
+            Vector3 move = new Vector3(moveInput.x, PropellerUpPow, moveInput.y) * PlayerSystem.FinelSpeed() * Time.deltaTime;
+            if (Dash)
             {
-                Tutoreal.TutorealCount[0] += Time.deltaTime;
+                move *= PlayerStatus.DashSpeed;
             }
-            if (Dash && Tutoreal.TutorealNum == 1)
+
+            if (GameManager.Tutoreal)
             {
-                Tutoreal.TutorealCount[1] += Time.deltaTime;
+                if (Tutoreal.TutorealNum == 0 && move.magnitude != 0)
+                {
+                    Tutoreal.TutorealCount[0] += Time.deltaTime;
+                }
+                if (Dash && Tutoreal.TutorealNum == 1)
+                {
+                    Tutoreal.TutorealCount[1] += Time.deltaTime;
+                }
             }
-        }
 
-        var move2 = transform.position + CameraMove.CameraDirectionY * move;
-       
-        transform.position = move2;
+            var move2 = transform.position + CameraMove.CameraDirectionY * move;
 
-        Vector3 direction = CameraMove.CameraDirectionY * new Vector3(moveInput.x, 0f, moveInput.y);
-        if (PlayerStatus.MoveRollXStop && PlayerStatus.MoveRollZLStop && PlayerStatus.MoveRollZRStop && !PlayerSkill.LookOn && direction.magnitude != 0)
-            PlayerStatus.PlayerRote = Quaternion.LookRotation(direction).eulerAngles;
+            transform.position = move2;
 
-        if (PlayerStatus.rb.useGravity && PropellerUpPow > 0)
-        {
-            PropellerUpPow -= Time.deltaTime * 20;
-        }
+            Vector3 direction = CameraMove.CameraDirectionY * new Vector3(moveInput.x, 0f, moveInput.y);
+            if (PlayerStatus.MoveRollXStop && PlayerStatus.MoveRollZLStop && PlayerStatus.MoveRollZRStop && !PlayerSkill.LookOn && direction.magnitude != 0)
+                PlayerStatus.PlayerRote = Quaternion.LookRotation(direction).eulerAngles;
 
-        SPRecovery();
+            if (PlayerStatus.rb.useGravity && PropellerUpPow > 0)
+            {
+                PropellerUpPow -= Time.deltaTime * 20;
+            }
+
+            SPRecovery();
+        
     }
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -135,31 +136,37 @@ public class PlayerController : MonoBehaviour
     }
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.started)
-            PropellerChargeCount = Time.time;
-
-        if (context.canceled)
+        if(GameManager.CoolDown > 0)
         {
-            if (PlayerStatus.IsGround)
+            PropellerChargeCount = 0;
+            return;
+        }
+            if (context.started)
+                PropellerChargeCount = Time.time;
+
+            if (context.canceled)
             {
-                if (Time.time - PropellerChargeCount > PropellerChargeTime)
+                if (PlayerStatus.IsGround)
                 {
-                    StartCoroutine(PlayerSkill.HornPropeller());
+                    if (Time.time - PropellerChargeCount > PropellerChargeTime)
+                    {
+                        StartCoroutine(PlayerSkill.HornPropeller());
+                    }
+                    else
+                    {
+                        if (Time.time - PropellerChargeCount > 0.1f)
+                            PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow);
+                        else
+                            PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow * 0.75f);
+                    }
                 }
                 else
                 {
-                    if (Time.time - PropellerChargeCount > 0.1f)
-                        PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow);
-                    else
-                        PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow * 0.75f);
+                    PlayerSkill.PropellerCancel = true;
                 }
-            }
-            else
-            {
-                PlayerSkill.PropellerCancel = true;
-            }
                 PropellerChargeCount = 0;
-        }
+            }
+        
     }
     public void OnAttack(InputAction.CallbackContext context)
     {
@@ -200,7 +207,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    
+
 
 
 }

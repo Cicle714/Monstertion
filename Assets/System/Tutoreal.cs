@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class Tutoreal : MonoBehaviour
@@ -110,7 +111,16 @@ public class Tutoreal : MonoBehaviour
         }
         TutorealNum++; //9
         TutorealText.text = TutorealTexts[11];
-        yield return null;
+        yield return null; while
+            (TutorealCount[9] < 1) //–Ú“I’n‚É’…‚­‚Ü‚Å
+        {
+            yield return null;
+        }
+        TutorealNum++;
+        TutorealText.text= TutorealTexts[12];
+        yield return new WaitForSeconds(2f);
+        GameManager.Tutoreal = false;
+        SceneManager.LoadScene("PlayScene");
 
     }
 
