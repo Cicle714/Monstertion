@@ -99,7 +99,7 @@ public class Tutoreal : MonoBehaviour
         }
         TutorealNum++; //7
         TutorealText.text = TutorealTexts[9];
-        while (TutorealCount[7] < 3) //‰¡Œü‚«‚ÅUŒ‚
+        while (TutorealCount[7] < 1) //‰¡Œü‚«‚ÅUŒ‚
         {
             yield return null;
         }

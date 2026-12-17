@@ -231,6 +231,9 @@ public class PlayerSkill : MonoBehaviour
                     PlayerStatus.SP -= 2;
                     FastRollX = true;
                     PlayerStatus.fastRote = true;
+                }else if (!FastRollX)
+                {
+                    OnSPAttenstion();
                 }
             }
             else
