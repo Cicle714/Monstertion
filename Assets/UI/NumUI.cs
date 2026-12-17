@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,6 @@ public class NumUI : MonoBehaviour
         Nums[1].text = "HP:" + (int)PlayerStatus.HP + "/" + PlayerStatus.FinalMaxHP;
         Nums[2].text = "SP:" + (int)PlayerStatus.SP + "/" + PlayerStatus.FinalMaxSP;
         Nums[3].text = "EXP:" + PlayerStatus.GetEXP + "/" + PlayerSystem.NeedEXPCulc();
-        Nums[4].text = "–ž• “x:" + (int)PlayerStatus.Fullness + "/" + PlayerStatus.FullnessMax;
+        Nums[4].text = "–ž• “x:" + Mathf.CeilToInt(PlayerStatus.Fullness) + "/" + PlayerStatus.FullnessMax;
     }
 }

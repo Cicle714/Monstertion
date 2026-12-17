@@ -14,7 +14,7 @@ public class CheckGround : MonoBehaviour
         
     }
 
-    private void OnTriggerStay(Collider other)
+    private void OnTriggerEnter(Collider other)
     {
         PlayerStatus.IsGround = true;
     }

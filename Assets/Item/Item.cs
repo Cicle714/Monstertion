@@ -27,9 +27,13 @@ public class Item : MonoBehaviour
     private float BlinkingNum = 10;
     private bool BlinkingStart;
 
+    private MeshRenderer Renderer;
+
 
     void Start()
     {
+        transform.rotation = Quaternion.Euler(new Vector3(-90, 0, 0));
+        Renderer = GetComponent<MeshRenderer>();
         mat = GetComponent<Renderer>().material;
         Destroy(gameObject, DestroyTime);
     }
@@ -52,15 +56,13 @@ public class Item : MonoBehaviour
         int BlinkingNum = 0;
         while (true)
         {
-            if (mat.color.a == 0)
+            if (Renderer.enabled == false)
             {
-                Matcolor.a = 1;
-                mat.color = Matcolor;
+                Renderer.enabled = true;
             }
             else
             {
-                Matcolor.a = 0;
-                mat.color = Matcolor;
+                Renderer.enabled = false;
             }
             BlinkingNum++;
             if (BlinkingNum >= 15)

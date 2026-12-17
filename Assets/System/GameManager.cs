@@ -38,6 +38,7 @@ public class GameManager : MonoBehaviour
         {
             if (!GameOver)
             {
+                PlayerStatus.rb.linearVelocity = Vector2.zero;
                 CoolDown = 1;
                 PlayerLock();
                 GameOver = true;
@@ -69,10 +70,11 @@ public class GameManager : MonoBehaviour
 
     private void PlayerRestart()
     {
+        PlayerStatus.rb.linearVelocity = Vector2.zero;
         PlayerUnLock();
         PlayerStatus.HP = PlayerStatus.FinalMaxHP;
         PlayerStatus.SP = PlayerStatus.FinalMaxSP;
-        PlayerStatus.Fullness = PlayerStatus.FullnessMax;
+        PlayerStatus.Fullness = PlayerStatus.FullnessMax/2;
         player.transform.position = PlayerStatus.RespawnPos;
         GameOver = false;
     }
