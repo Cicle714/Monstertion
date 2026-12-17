@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,9 @@ public class PlayerController : MonoBehaviour
     private float PropellerChargeCount;
     private float PropellerChargeTime = 1f;
 
+    [SerializeField]
+    private bool Debug;
+
     void Start()
     {
         PlayerStatus.RespawnPos = transform.position;
@@ -36,6 +40,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Debug = PlayerStatus.IsGround;
+
         PlayerSystem.CheckEXP();
         PlayerSystem.HitInvincible();
         PlayerSystem.LowestFallSpeed();
@@ -44,6 +50,11 @@ public class PlayerController : MonoBehaviour
         {
             PlayerStatus.RecoilCount -= Time.deltaTime;
             return;
+        }
+
+        if(Mathf.Abs(PlayerStatus.rb.linearVelocity.y) >= 0.1f)
+        {
+            PlayerStatus.IsGround = false;
         }
 
         Vector3 move = new Vector3(moveInput.x, PropellerUpPow, moveInput.y) * PlayerSystem.FinelSpeed() * Time.deltaTime;
@@ -151,13 +162,17 @@ public class PlayerController : MonoBehaviour
                 if (Time.time - PropellerChargeCount > PropellerChargeTime)
                 {
                     StartCoroutine(PlayerSkill.HornPropeller());
+
+                    PlayerStatus.IsGround = false;
                 }
-                else
+                else if(PlayerStatus.rb.useGravity == true)
                 {
                     if (Time.time - PropellerChargeCount > 0.1f)
                         PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow);
                     else
                         PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow * 0.75f);
+
+                    PlayerStatus.IsGround = false;
                 }
             }
             else

@@ -235,10 +235,17 @@ public class PlayerSkill : MonoBehaviour
             }
             else
             {
-                if (PlayerStatus.SP >= 2)
+                if (PlayerStatus.SP > 0)
                 {
                     PlayerStatus.MoveRollXStop = false;
-                    PlayerStatus.SP -= 2;
+                    if (PlayerStatus.SP >= 2)
+                    {
+                        PlayerStatus.SP -= 2;
+                    }
+                    else
+                    {
+                        PlayerStatus.SP = 0;
+                    }
                     PlayerRot = transform.rotation;
                     RollXPush = true;
                     StartCoroutine(RollX());

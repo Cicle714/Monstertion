@@ -320,7 +320,7 @@ MonoBehaviour:
   DropObject:
   - {fileID: 8096206515522504741, guid: 89bb9b5d7e3c34743b601438e55bc2d4, type: 3}
   DropProbability:
-  - 10
+  - 15
   DropMoney: 1
   Despaw: 0
   DespawTime: 1

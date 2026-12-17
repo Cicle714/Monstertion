@@ -5,7 +5,8 @@ public class CheckGround : MonoBehaviour
     
     void Start()
     {
-        
+        PlayerController controller = GetComponent<PlayerController>();
+        controller.transform.parent = transform;
     }
 
     // Update is called once per frame
@@ -14,13 +15,19 @@ public class CheckGround : MonoBehaviour
         
     }
 
-    private void OnTriggerEnter(Collider other)
+    private void OnTriggerStay(Collider other)
     {
-        PlayerStatus.IsGround = true;
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            PlayerStatus.IsGround = true;
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
-        PlayerStatus.IsGround = false;
+        if (other.gameObject.CompareTag("Ground"))
+        {
+            PlayerStatus.IsGround = false;
+        }
     }
 }

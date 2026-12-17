@@ -107,8 +107,8 @@ GameObject:
   - component: {fileID: 1108387060227052516}
   - component: {fileID: 6937588874170579039}
   m_Layer: 0
-  m_Name: SafetyField
-  m_TagString: Untagged
+  m_Name: safetyfIELD
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
