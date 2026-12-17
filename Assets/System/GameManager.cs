@@ -1,9 +1,14 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
+
+    [SerializeField]
+    private List<GameObject> Cameras;
+
     PlayerController player;
     public static bool GameOver = false;
 
@@ -34,15 +39,13 @@ public class GameManager : MonoBehaviour
             if (!GameOver)
             {
                 CoolDown = 1;
-                player.gameObject.GetComponent<PlayerController>().enabled = false;
-                player.gameObject.GetComponent<PlayerSkill>().enabled = false;
+                PlayerLock();
                 GameOver = true;
                 StartCoroutine(OnGameOver());
             }
         }if((PlayerStatus.HP > 0 && player.transform.position.y > -30f) && GameOver)
         {
-            player.gameObject.GetComponent<PlayerController>().enabled = true;
-            player.gameObject.GetComponent<PlayerSkill>().enabled = true;
+            PlayerUnLock();
             GameOver = false;
             GameOverObject.SetActive(false);
         }
@@ -66,8 +69,7 @@ public class GameManager : MonoBehaviour
 
     private void PlayerRestart()
     {
-        player.gameObject.GetComponent<PlayerController>().enabled = true;
-        player.gameObject.GetComponent<PlayerSkill>().enabled = true;
+        PlayerUnLock();
         PlayerStatus.HP = PlayerStatus.FinalMaxHP;
         PlayerStatus.SP = PlayerStatus.FinalMaxSP;
         PlayerStatus.Fullness = PlayerStatus.FullnessMax;
@@ -83,5 +85,35 @@ public class GameManager : MonoBehaviour
             
 
     }
+
+    public static void PlayerLock()
+    {
+        PlayerController player = FindObjectOfType<PlayerController>();
+
+        player.gameObject.GetComponent<PlayerController>().enabled = false;
+        player.gameObject.GetComponent<PlayerSkill>().enabled = false;
+
+
+    }
+    public static void PlayerUnLock()
+    {
+        PlayerController player = FindObjectOfType<PlayerController>();
+
+        player.gameObject.GetComponent<PlayerController>().enabled = true;
+        player.gameObject.GetComponent<PlayerSkill>().enabled = true;
+
+
+    }
+
+    public void CameraChangeSub()
+    {
+        Cameras[1].SetActive(true);
+        Cameras[0].SetActive(false);
+    } public void CameraChangeMain()
+    {
+        Cameras[0].SetActive(true);
+        Cameras[1].SetActive(false);
+    }
+
 
 }
