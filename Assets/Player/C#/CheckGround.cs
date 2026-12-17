@@ -5,8 +5,6 @@ public class CheckGround : MonoBehaviour
     
     void Start()
     {
-        PlayerController controller = GetComponent<PlayerController>();
-        controller.transform.parent = transform;
     }
 
     // Update is called once per frame
