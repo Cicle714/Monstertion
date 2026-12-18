@@ -248,7 +248,7 @@ public class PlayerController : MonoBehaviour
                     Body[i].enabled = true;
                 }
             }
-            yield return new WaitForSeconds(0.25f);
+            yield return new WaitForSeconds(0.1f);
         }
         for (int i = 0; i < Body.Count; i++)
         {
