@@ -108,11 +108,11 @@ public class Title : MonoBehaviour
         yield return new WaitForSeconds(WaitTime);
 
 
-        Yes = false;
+        Yes = true;
         StartCanvas.SetActive(true);
         SelectObject.SetActive(true);
         TextCanvas[0].SetActive(true);
-        SelectArrowObject.transform.position = ArrowPos[1].transform.position;
+        SelectArrowObject.transform.position = ArrowPos[0].transform.position;
         Select = true;
 
         while (Select)

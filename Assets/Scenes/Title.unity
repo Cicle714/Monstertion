@@ -1597,7 +1597,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -254, y: -252}
+  m_AnchoredPosition: {x: -103.27, y: -252}
   m_SizeDelta: {x: 1107.7, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1825546891
@@ -1613,7 +1613,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 1, g: 1, b: 1, a: 1}
-  m_EffectDistance: {x: 7.07, y: 6.79}
+  m_EffectDistance: {x: -4.9, y: 0.62}
   m_UseGraphicAlpha: 1
 --- !u!114 &1825546892
 MonoBehaviour:
@@ -1648,7 +1648,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Use Controller
+  m_Text: "*\u30B3\u30F3\u30C8\u30ED\u30FC\u30E9\u30FC\u3092\u4F7F\u3044\u307E\u3059*"
 --- !u!222 &1825546893
 CanvasRenderer:
   m_ObjectHideFlags: 0

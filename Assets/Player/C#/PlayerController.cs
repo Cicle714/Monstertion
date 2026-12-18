@@ -1,9 +1,14 @@
-using Unity.VisualScripting;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+
+    public List<MeshRenderer> Body;
+
+   
 
     private Vector2 moveInput = Vector2.zero; //Å@à⁄ìÆ
     public static float PropellerUpPow;
@@ -28,19 +33,19 @@ public class PlayerController : MonoBehaviour
     private float PropellerChargeCount;
     private float PropellerChargeTime = 1f;
 
-    [SerializeField]
-    private bool Debug;
+
 
     void Start()
     {
         PlayerStatus.RespawnPos = transform.position;
         PlayerStatus.rb = GetComponent<Rigidbody>();
+
+        GameManager.FirstPlayer();
     }
 
     // Update is called once per frame
     void Update()
     {
-        Debug = PlayerStatus.IsGround;
 
         PlayerSystem.CheckEXP();
         PlayerSystem.HitInvincible();
@@ -52,7 +57,7 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        if(Mathf.Abs(PlayerStatus.rb.linearVelocity.y) >= 0.1f)
+        if (Mathf.Abs(PlayerStatus.rb.linearVelocity.y) >= 0.1f)
         {
             PlayerStatus.IsGround = false;
         }
@@ -165,7 +170,7 @@ public class PlayerController : MonoBehaviour
 
                     PlayerStatus.IsGround = false;
                 }
-                else if(PlayerStatus.rb.useGravity == true)
+                else if (PlayerStatus.rb.useGravity == true)
                 {
                     if (Time.time - PropellerChargeCount > 0.1f)
                         PlayerStatus.rb.AddForce(Vector3.up * PlayerStatus.JumpPow);
@@ -221,8 +226,36 @@ public class PlayerController : MonoBehaviour
             PlayerStatus.SP = PlayerStatus.FinalMaxSP;
         }
     }
-
-
+    public void BodyInvincibleStart()
+    {
+        StartCoroutine(BodyInvincible());
+    }
+    private IEnumerator BodyInvincible()
+    {
+        while (PlayerStatus.HitInvincibleCount > 0)
+        {
+            if (Body[0].enabled == true)
+            {
+                for(int i = 0; i < Body.Count; i++)
+                {
+                    Body[i].enabled = false;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < Body.Count; i++)
+                {
+                    Body[i].enabled = true;
+                }
+            }
+            yield return new WaitForSeconds(0.25f);
+        }
+        for (int i = 0; i < Body.Count; i++)
+        {
+            Body[i].enabled = true;
+        }
+        PlayerStatus.Invincible = false;
+    }
 
 
 }

@@ -74,10 +74,26 @@ public class GameManager : MonoBehaviour
         PlayerUnLock();
         PlayerStatus.HP = PlayerStatus.FinalMaxHP;
         PlayerStatus.SP = PlayerStatus.FinalMaxSP;
+        if(PlayerStatus.Fullness < PlayerStatus.FullnessMax / 2)
         PlayerStatus.Fullness = PlayerStatus.FullnessMax/2;
         player.transform.position = PlayerStatus.RespawnPos;
         GameOver = false;
     }
+
+    public static void FirstPlayer()
+    {
+        PlayerStatus.rb.linearVelocity = Vector2.zero;
+        PlayerUnLock();
+        PlayerStatus.HP = 50;
+        PlayerStatus.SP = 50;
+        PlayerStatus.GetEXP = 0;
+        PlayerStatus.PlayerLevel = 1;
+        PlayerStatus.NeedEXP = 5;
+        PlayerStatus.Fullness = PlayerStatus.FullnessMax;
+        GameOver = false;
+    }
+
+
     public void OnRetry(InputAction.CallbackContext context)
     {
         if (context.started && GameOver)

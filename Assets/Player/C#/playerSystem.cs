@@ -1,7 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerSystem : MonoBehaviour
 {
+
+    public float InvincibleCount;
+    public float InvincibleInterval = 0.25f;
+
+
 
     public static int FinalAttackPow()
     {
@@ -129,7 +135,16 @@ public class PlayerSystem : MonoBehaviour
     {
         if(PlayerStatus.HitInvincibleCount > 0)
         {
+            if (!PlayerStatus.Invincible)
+            {
+                PlayerStatus.Invincible = true;
+                FindObjectOfType<PlayerController>().BodyInvincibleStart();
+            }
             PlayerStatus.HitInvincibleCount -= Time.deltaTime;
+        }
+        else
+        {
+
         }
     }
 

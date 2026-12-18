@@ -67,6 +67,7 @@ public class PlayerStatus : MonoBehaviour
     public static float RecoilCount;
 
     public static float HitInvincibleCount;
+    public static bool Invincible;
 
     public static float FullnessBonus;
 
