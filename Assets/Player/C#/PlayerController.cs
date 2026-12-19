@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
 
     private bool PropellerCharge;
     private float PropellerChargeCount;
-    private float PropellerChargeTime = 1f;
+    private float PropellerChargeTime = 0.5f;
 
 
 

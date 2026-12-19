@@ -8568,6 +8568,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
+      propertyPath: EnemyMaxNum
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
       propertyPath: 'EnemyObjects.Array.data[0]'
       value: 
       objectReference: {fileID: 8153214255139313161, guid: 15a56149dc22dcc47a9eaa6335db7d95, type: 3}
@@ -9621,6 +9625,10 @@ PrefabInstance:
     - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
       propertyPath: SpawLevel
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
+      propertyPath: EnemyMaxNum
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
       propertyPath: 'EnemyObjects.Array.data[0]'
@@ -12868,6 +12876,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
+      propertyPath: EnemyMaxNum
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
       propertyPath: 'EnemyObjects.Array.data[0]'
       value: 
       objectReference: {fileID: 8153214255139313161, guid: 8846fa3dd59ab1640a3cb0d89bec68ba, type: 3}
@@ -13079,6 +13091,10 @@ PrefabInstance:
     - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
       propertyPath: SpawLevel
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6808434961440680141, guid: 7bd1c8b6e6fb29345b63386e949d703f, type: 3}
+      propertyPath: EnemyMaxNum
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
